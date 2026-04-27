@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ESCORT.DE | Premium Connection</title>
+    <meta name="description" content="Where Desire Meets Discretion™ - Join the premier community.">
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" type="image/png" href="https://www.google.com/s2/favicons?domain=escort.de">
+</head>
+<body>
+
+    <!-- Background Video -->
+    <video class="video-bg" autoplay muted loop playsinline>
+        <source src="background_compressed.webm" type="video/webm">
+        <source src="background_compressed.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Visual Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Interface Layer (Original Hero) -->
+    <div class="container" id="hero-container">
+        <header class="header">
+            <h1 class="brand">ESCORT<span>.DE</span></h1>
+            <p class="tagline">Where Desire Meets Discretion&trade;</p>
+        </header>
+
+        <footer class="controls">
+            <button onclick="togglePanel('join-panel', true)" class="btn btn-primary">
+                Join Now <span class="arrow">&rsaquo;</span>
+            </button>
+            <button onclick="togglePanel('login-panel', true)" class="btn btn-outline">
+                Log in
+            </button>
+        </footer>
+    </div>
+
+    <!-- Join Now Panel -->
+    <div id="join-panel" class="join-panel">
+        <div class="join-panel-header">
+            <button onclick="togglePanel('join-panel', false)" class="back-arrow">&larr;</button>
+            <h2 class="join-title">You're almost done</h2>
+        </div>
+
+        <form id="signup-form" action="https://submit-form.com/qR55Y08DX" onsubmit="handleSignup(event)">
+            <div class="ref-input-group">
+                <input type="text" name="name" placeholder="Full Name" required>
+            </div>
+
+            <div class="ref-input-group">
+                <input type="number" name="age" placeholder="Age" required min="18">
+            </div>
+
+            <div class="ref-input-group">
+                <select name="gender" required style="width:100%; background:transparent; border:none; color:white; font-size:1rem; outline:none;">
+                    <option value="" disabled selected>Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+
+            <div class="ref-input-group">
+                <input type="email" name="email" placeholder="Email" required>
+            </div>
+
+            <div class="checkbox-line">
+                <input type="checkbox" id="terms-box" name="terms_accepted" required>
+                <label for="terms-box">
+                    I certify that I am at least 18 years old and have read the <a href="#" style="color:white; text-decoration:underline;">Privacy Policy</a>.
+                </label>
+            </div>
+
+            <div class="btn-center-wrapper">
+                <button type="submit" class="btn-ref-continue" id="signup-submit-btn">Sign Up</button>
+            </div>
+        </form>
+
+        <!-- Success Message Hidden -->
+        <div id="success-message" style="display:none; text-align:center; padding: 2rem 0;">
+            <div class="success-icon" style="font-size:3rem; color:#E9115A;">&check;</div>
+            <h3 style="font-size:1.1rem; font-weight:400; margin-bottom:1rem;">Registration Pending</h3>
+            <p style="color:#94a3b8; font-size:0.9rem;">We will send you a confirmation email to verify and login soon.</p>
+        </div>
+    </div>
+
+    <!-- Login Panel -->
+    <div id="login-panel" class="login-panel">
+        <div class="join-panel-header">
+            <button onclick="togglePanel('login-panel', false)" class="back-arrow">&larr;</button>
+            <h2 class="join-title">Log in</h2>
+        </div>
+
+        <div class="ref-input-group">
+            <input type="email" placeholder="Email">
+        </div>
+
+        <div class="ref-input-group">
+            <input type="password" placeholder="Password">
+            <span class="icon-placeholder">👁</span>
+        </div>
+
+        <div class="btn-center-wrapper">
+            <button class="btn-ref-continue">Log in</button>
+        </div>
+        
+        <div style="text-align: center; margin-top: 1rem;">
+            <a href="#" style="color: #64748b; font-size: 0.8rem; text-decoration: none;">Forgot password?</a>
+        </div>
+    </div>
+
+    <script>
+        function togglePanel(panelId, show) {
+            const panel = document.getElementById(panelId);
+            const otherPanelId = panelId === 'join-panel' ? 'login-panel' : 'join-panel';
+            const otherPanel = document.getElementById(otherPanelId);
+            const hero = document.getElementById('hero-container');
+            
+            // Close other panel if open
+            if (show) {
+                otherPanel.classList.remove('active');
+                panel.classList.add('active');
+                hero.classList.add('shifted');
+            } else {
+                panel.classList.remove('active');
+                hero.classList.remove('shifted');
+            }
+        }
+
+        async function handleSignup(event) {
+            event.preventDefault();
+            const form = event.target;
+            const btn = document.getElementById('signup-submit-btn');
+            
+            // Collect form data
+            const formData = new FormData(form);
+            const payload = Object.fromEntries(formData.entries());
+            
+            btn.innerText = 'Signing up...';
+            btn.classList.add('loading');
+
+            try {
+                const response = await fetch('https://submit-form.com/qR55Y08DX', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                    },
+                    body: JSON.stringify(payload),
+                });
+
+                if (response.ok) {
+                    showRegistrationSuccess();
+                } else {
+                    alert('Oops! There was a problem submitting your form');
+                    btn.innerText = 'Sign Up';
+                    btn.classList.remove('loading');
+                }
+            } catch (error) {
+                alert('Network error. Please try again.');
+                btn.innerText = 'Sign Up';
+                btn.classList.remove('loading');
+            }
+        }
+
+        function showRegistrationSuccess() {
+            // Hide form
+            document.getElementById('signup-form').style.display = 'none';
+            // Show success
+            document.getElementById('success-message').style.display = 'block';
+        }
+
+        // Play video on first interaction if blocked
+        document.body.addEventListener('click', () => {
+            const video = document.querySelector('.video-bg');
+            if (video && video.paused) video.play();
+        }, { once: true });
+    </script>
+</body>
+</html>
